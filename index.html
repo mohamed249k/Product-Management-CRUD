@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Product Manager</div>
+                <button id="resetDataBtn" class="secondary">Reset Sample Data</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="dashboard">
+            <div class="card stat-card">
+                <h3>Total Products</h3>
+                <div id="totalProducts" class="value">0</div>
+            </div>
+            <div class="card stat-card">
+                <h3>Inventory Value</h3>
+                <div id="inventoryValue" class="value">$0.00</div>
+            </div>
+            <div class="card">
+                <h3>Category Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+            <div class="filter-controls">
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+                <select id="sortBy">
+                    <option value="name">Sort by Name</option>
+                    <option value="price">Sort by Price</option>
+                    <option value="quantity">Sort by Quantity</option>
+                </select>
+                <button id="addProductBtn">Add Product</button>
+                <button id="exportCSVBtn" class="secondary">Export CSV</button>
+            </div>
+        </section>
+
+        <section class="table-container">
+            <table class="product-list">
+                <thead>
+                    <tr>
+                        <th data-sort="name">Name <i class="fas fa-sort"></i></th>
+                        <th data-sort="category">Category <i class="fas fa-sort"></i></th>
+                        <th data-sort="price">Price <i class="fas fa-sort"></i></th>
+                        <th data-sort="quantity">Quantity <i class="fas fa-sort"></i></th>
+                        <th>Description</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                    <!-- Products will be populated here -->
+                </tbody>
+            </table>
+        </section>
+
+        <div class="pagination" id="pagination">
+            <!-- Pagination buttons will be populated here -->
+        </div>
+    </main>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Product</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-group">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" required>
+                            <option value="">Select a category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Price ($)</label>
+                        <input type="number" id="productPrice" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productQuantity">Quantity</label>
+                        <input type="number" id="productQuantity" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">Image URL</label>
+                        <input type="text" id="productImage" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmationModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Confirm Deletion</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body confirmation-dialog">
+                <p>Are you sure you want to delete this product?</p>
+                <div class="form-actions">
+                    <button class="secondary" id="cancelDeleteBtn">Cancel</button>
+                    <button class="danger" id="confirmDeleteBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
